@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event Registration System</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>🎟️ Event Registration</h1>
+<nav><button data-tab="events" class="active">Events</button><button data-tab="mine">My Registrations</button><button data-tab="admin">Organizer</button></nav></header>
+<main>
+  <section id="events"><div id="eventList" class="grid"></div></section>
+
+  <section id="detail" class="hidden"><div class="card">
+    <button class="btn ghost" id="backBtn">← Back</button>
+    <h2 id="dTitle"></h2><p id="dDesc"></p><p class="muted" id="dMeta"></p>
+    <h3>Register</h3>
+    <label>Name</label><input id="rName"><label>Email</label><input id="rEmail" type="email"><label>Phone (optional)</label><input id="rPhone">
+    <button class="btn" id="regBtn">Submit Registration</button>
+  </div></section>
+
+  <section id="mine" class="hidden"><div class="card">
+    <label>Enter your email to view/cancel registrations</label>
+    <div class="row"><input id="mEmail" type="email" placeholder="you@example.com"><button class="btn" id="mBtn">Search</button></div>
+  </div><div id="mList" style="margin-top:16px"></div></section>
+
+  <section id="admin" class="hidden">
+    <div class="card" id="loginBox"><label>Organizer password</label><input id="aPass" type="password"><button class="btn" id="aLogin">Login</button></div>
+    <div id="adminPanel" class="hidden">
+      <div class="card"><h3>Add / Edit Event</h3><input type="hidden" id="eId">
+        <div class="row"><div><label>Title</label><input id="eTitle"></div><div><label>Date & time</label><input id="eDate" placeholder="2027-03-01 10:00"></div></div>
+        <div class="row"><div><label>Location</label><input id="eLoc"></div><div><label>Capacity</label><input id="eCap" type="number" value="50"></div></div>
+        <label>Description</label><textarea id="eDesc"></textarea>
+        <button class="btn" id="eSave">Save Event</button> <button class="btn ghost" id="eClear">Clear</button></div>
+      <h3>All Events</h3><div id="adminEvents"></div>
+      <div id="attendees"></div>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script></body></html>
